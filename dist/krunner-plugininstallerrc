@@ -1,0 +1,7 @@
+# Read by /usr/bin/krunner-plugininstaller when Discover installs this plugin
+# from the KDE Store. MetaDataFile is the runner metadata inside the archive;
+# Exec is what gets written into the D-Bus activation service file, with
+# %{PROJECTDIR} replaced by the directory the archive was unpacked to
+# (~/.local/share/krunner-sources/<archive-name>/).
+MetaDataFile=org.kde.ipcalc.desktop
+Exec=%{PROJECTDIR}/ipcalc_runner.py

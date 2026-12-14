@@ -1,0 +1,35 @@
+# Maintainer: Nicolas Bougues <nicolas@users.noreply.github.com>
+# Arch AUR package: plasma6-runner-ipcalc
+# Build with: makepkg -si   (or: yay -S plasma6-runner-ipcalc once published)
+pkgname=plasma6-runner-ipcalc
+pkgver=1.0
+pkgrel=1
+pkgdesc="KRunner plugin showing IPv4/IPv6 netmask, network, broadcast and host range"
+arch=('any')
+url="https://github.com/nbougues/krunner-ipcalc"
+license=('MIT')
+depends=('python-dasbus' 'python-gobject' 'wl-clipboard')
+makedepends=('coreutils')
+source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
+sha256sums=('SKIP')   # replace with the real hash: makepkg -g > .SRCINFO
+
+package() {
+    cd "${srcdir}/${pkgname}-${pkgver}"   # adjust to the tarball's top directory
+    make DESTDIR="${pkgdir}" install
+}
+
+msg() { echo ">>> $@" >&2; }
+
+post_install() {
+    msg "Restart KRunner to load the runner:"
+    msg "  systemctl --user restart plasma-krunner.service"
+}
+
+post_upgrade() {
+    msg "Restart KRunner, and stop any old copy still answering on the bus:"
+    msg "  systemctl --user restart plasma-krunner.service"
+}
+
+post_remove() {
+    msg "Restart KRunner: systemctl --user restart plasma-krunner.service"
+}

@@ -1,0 +1,20 @@
+[Desktop Entry]
+Type=Service
+Name=IP Subnet Calculator
+GenericName=Netmask calculator
+Comment=IPv4 and IPv6 netmask, network, broadcast, host range and usable host count
+Icon=network-server
+X-KDE-ServiceTypes=Plasma/Runner
+X-Plasma-API=DBus
+X-Plasma-DBusRunner-Service=org.kde.ipcalc
+X-Plasma-DBusRunner-Path=/runner
+X-KDE-PluginInfo-Name=org.kde.ipcalc
+X-KDE-PluginInfo-Version=1.0
+X-KDE-PluginInfo-Author=Nicolas Bougues
+X-KDE-PluginInfo-License=MIT
+X-KDE-PluginInfo-EnabledByDefault=true
+X-Plasma-Request-Actions-Once=true
+X-Plasma-Runner-Min-Letter-Count=4
+X-Plasma-Runner-Match-Regex=^[0-9a-fA-F:.]+(/[0-9]+)?$
+X-Plasma-Runner-Syntaxes=:q:,192.168.0.23/29,2001:db8::1/64
+X-Plasma-Runner-Syntax-Descriptions=Show netmask info for an IPv4 or IPv6 address or CIDR block,IPv4 network with prefix length,IPv6 network with prefix length
