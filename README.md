@@ -57,7 +57,8 @@ installed for the distribution python, not for any venv.
 ## Install / remove
 
 ```bash
-./install.sh        # installs + restarts krunner via systemd
+git clone https://github.com/nbougues/krunner-ipcalc
+cd krunner-ipcalc && ./install.sh     # installs + restarts krunner via systemd
 ./uninstall.sh
 ```
 
@@ -79,11 +80,7 @@ Four routes, in the order most people will meet them.
 
 The baseline; works everywhere and needs no review process.
 
-```bash
-git init && git add -A && git commit -m "Initial release"
-git remote add origin git@github.com:<you>/krunner-ipcalc.git
-git tag -a v1.0 -m "v1.0" && git push -u origin main --follow-tags
-```
+This project lives at <https://github.com/nbougues/krunner-ipcalc>. To install:
 
 ### 2. KDE Store (the "plugin store")
 
