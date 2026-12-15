@@ -3,3 +3,6 @@ __pycache__/
 build/
 *.tar.gz
 .SRCINFO
+
+# maintainer-only notes, never commit
+NOTES-private.md
